@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { marketing } from "./marketing";
 
 export default function Home() {
   const [activeTab, setActiveTab] = useState("overview");
@@ -77,29 +78,29 @@ export default function Home() {
         <section id="overview" className="space-y-6 pt-4">
           <div className="inline-flex items-center space-x-2 bg-cyan-950/50 border border-cyan-800/50 rounded-full px-3 py-1 text-xs text-cyan-300">
             <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
-            <span>STATUS: ACTIVE EVALUATION — Working Prototype Available</span>
+            <span>{marketing.status}</span>
           </div>
           
           <h1 className="text-4xl md:text-6xl font-extrabold text-white tracking-tight leading-tight">
-            A Secure, Workload-Aware Edge Data Plane for Constrained Networks
+            {marketing.tagline}
           </h1>
           
           <p className="text-lg text-slate-400 max-w-3xl leading-relaxed">
-            Aetheris Edge combines workload-aware data optimization, source-authenticated transport, and lightweight edge execution for environments where bandwidth, latency, and compute resources are constrained.
+            {marketing.description}
           </p>
 
           <div className="grid md:grid-cols-3 gap-6 pt-6">
             <div className="bg-slate-900/50 border border-slate-800 p-6 rounded-xl">
-              <h3 className="text-sm font-semibold text-cyan-400 mb-2">High-Performance Rust Data Plane</h3>
-              <p className="text-xs text-slate-400">High-performance Rust data-plane runtime designed for a low memory footprint (&lt;0.2 CPU cores / &lt;64 MB RAM).</p>
+              <h3 className="text-sm font-semibold text-cyan-400 mb-2">Aetheris Edge Standard</h3>
+              <p className="text-xs text-slate-400">{marketing.standard}</p>
             </div>
             <div className="bg-slate-900/50 border border-slate-800 p-6 rounded-xl">
-              <h3 className="text-sm font-semibold text-cyan-400 mb-2">Packet Authentication</h3>
-              <p className="text-xs text-slate-400">Source authentication powered by Hybrid X25519 + ML-KEM-768 & ML-DSA-65 (Implemented).</p>
+              <h3 className="text-sm font-semibold text-cyan-400 mb-2">Protected Enterprise</h3>
+              <p className="text-xs text-slate-400">{marketing.enterprise}</p>
             </div>
             <div className="bg-slate-900/50 border border-slate-800 p-6 rounded-xl">
-              <h3 className="text-sm font-semibold text-cyan-400 mb-2">Payload Confidentiality & Observability</h3>
-              <p className="text-xs text-slate-400">In-flight AES-256-GCM encryption with Prometheus / Grafana telemetry pipeline integration.</p>
+              <h3 className="text-sm font-semibold text-cyan-400 mb-2">Technical Discovery</h3>
+              <p className="text-xs text-slate-400">{marketing.evaluation}</p>
             </div>
           </div>
         </section>
@@ -109,7 +110,7 @@ export default function Home() {
           <div>
             <h2 className="text-xs font-bold text-cyan-400 uppercase tracking-widest">Market Landscape</h2>
             <h3 className="text-2xl font-bold text-white mt-1">The Edge Data-Plane Landscape</h3>
-            <p className="text-sm text-slate-400 mt-1">Why legacy hardware and point solutions fail at the tactical edge—and how Aetheris unifies the stack.</p>
+            <p className="text-sm text-slate-400 mt-1">Considerations for optimizing eligible structured traffic at distributed infrastructure.</p>
           </div>
 
           <div className="grid md:grid-cols-3 gap-6">
@@ -138,8 +139,8 @@ export default function Home() {
               <h4 className="text-white font-semibold text-base">Aetheris Edge</h4>
               <p className="text-xs text-cyan-400 font-medium">Unified Tactical Data Plane</p>
               <ul className="text-xs text-slate-300 space-y-2 list-disc list-inside pt-2">
-                <li>Low-footprint Rust runtime</li>
-                <li>Post-quantum security</li>
+                <li>Software-defined runtime</li>
+                <li>Protected Enterprise roadmap</li>
                 <li>Inline delta compression</li>
               </ul>
             </div>
@@ -155,10 +156,10 @@ export default function Home() {
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {[
-              { num: "01", title: "Ingress & Classification", desc: "Inspects incoming telemetry, C2, or streaming packets." },
-              { num: "02", title: "Workload-Aware Processing", desc: "Applies inline delta compression on eligible repetitive streams." },
-              { num: "03", title: "Authenticated Transport", desc: "Applies configured authentication and encryption before egress." },
-              { num: "04", title: "Receive & Restore", desc: "Verifies authentication, decrypts payload, and reconstructs optimized data." }
+              { num: "01", title: "Ingress & Classification", desc: "Identifies supported structured records." },
+              { num: "02", title: "Workload-Aware Processing", desc: "Optimizes eligible structured records." },
+              { num: "03", title: "Transport", desc: "Uses the agreed evaluation transport boundary." },
+              { num: "04", title: "Receive & Restore", desc: "Reconstructs supported records for independent comparison." }
             ].map((step) => (
               <div key={step.num} className="bg-slate-900/40 border border-slate-800 p-5 rounded-lg space-y-2">
                 <span className="text-2xl font-black text-cyan-400">{step.num}</span>
@@ -181,30 +182,30 @@ export default function Home() {
               <thead className="bg-slate-900 text-slate-300 border-b border-slate-800">
                 <tr>
                   <th className="p-4 font-semibold">Security Function</th>
-                  <th className="p-4 font-semibold text-cyan-400">Current Prototype (Implemented)</th>
+                  <th className="p-4 font-semibold text-cyan-400">Product qualification status</th>
                   <th className="p-4 font-semibold text-slate-400">Target / Roadmap</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-800 text-slate-300">
                 <tr>
                   <td className="p-4 font-medium text-white">Packet Authentication</td>
-                  <td className="p-4 text-cyan-300">ML-DSA-65 (Implemented)</td>
-                  <td className="p-4 text-slate-400">ML-DSA-87 (Next-gen high security)</td>
+                  <td className="p-4 text-cyan-300">Qualification pending</td>
+                  <td className="p-4 text-slate-400">Subject to security review</td>
                 </tr>
                 <tr>
                   <td className="p-4 font-medium text-white">Payload Encryption</td>
-                  <td className="p-4 text-cyan-300">AES-256-GCM (Implemented)</td>
+                  <td className="p-4 text-cyan-300">Qualification pending</td>
                   <td className="p-4 text-slate-400">Implementation hardening</td>
                 </tr>
                 <tr>
                   <td className="p-4 font-medium text-white">Key Exchange</td>
-                  <td className="p-4 text-cyan-300">Hybrid X25519 + ML-KEM-768 (Implemented)</td>
-                  <td className="p-4 text-slate-400">Pure ML-KEM-1024</td>
+                  <td className="p-4 text-cyan-300">Qualification pending</td>
+                  <td className="p-4 text-slate-400">Subject to security review</td>
                 </tr>
                 <tr>
                   <td className="p-4 font-medium text-white">Hardware Binding</td>
-                  <td className="p-4 text-cyan-300">Host Identity & Software Protection</td>
-                  <td className="p-4 text-slate-400">TPM 2.0 Key Sealing</td>
+                  <td className="p-4 text-cyan-300">Qualification pending</td>
+                  <td className="p-4 text-slate-400">Subject to security review</td>
                 </tr>
               </tbody>
             </table>
@@ -217,27 +218,27 @@ export default function Home() {
             <h2 className="text-xs font-bold text-cyan-400 uppercase tracking-widest">Benchmark Harness</h2>
             <h3 className="text-2xl font-bold text-white mt-1">Laboratory Test Results & Methodology</h3>
             <p className="text-xs text-slate-500 mt-2 italic bg-slate-900/60 p-3 rounded border border-slate-800">
-              [ENVIRONMENT DISCLAIMER NOTE] Metrics recorded within a local synthetic test harness under a configured 100-millicore CPU limit and simulated SATCOM latency profiles. Results reflect controlled testing and require independent customer validation.
+              {marketing.performance}
             </p>
           </div>
 
           <div className="grid md:grid-cols-3 gap-6">
             <div className="bg-slate-900/50 border border-slate-800 p-6 rounded-xl text-center space-y-2">
-              <span className="text-3xl font-black text-cyan-400">&lt;0.5 ms</span>
-              <h4 className="text-xs font-bold text-white uppercase tracking-wider">p99 Latency Goal</h4>
-              <p className="text-xs text-slate-400">Observed execution time from test-harness ingress to egress dispatch for selected telemetry packet batches.</p>
+              <span className="text-3xl font-black text-cyan-400">Latency</span>
+              <h4 className="text-xs font-bold text-white uppercase tracking-wider">Measurement objective</h4>
+              <p className="text-xs text-slate-400">Measure latency within agreed test boundaries.</p>
             </div>
 
             <div className="bg-slate-900/50 border border-slate-800 p-6 rounded-xl text-center space-y-2">
-              <span className="text-3xl font-black text-cyan-400">54.5%–56.9%</span>
-              <h4 className="text-xs font-bold text-white uppercase tracking-wider">Net Wire Savings Baseline</h4>
-              <p className="text-xs text-slate-400">Measured across structured telemetry and state-sync testbed workloads before cryptographic transport.</p>
+              <span className="text-3xl font-black text-cyan-400">Reduction</span>
+              <h4 className="text-xs font-bold text-white uppercase tracking-wider">Measurement objective</h4>
+              <p className="text-xs text-slate-400">Compare paired baseline and optimized bytes with consistent framing.</p>
             </div>
 
             <div className="bg-slate-900/50 border border-slate-800 p-6 rounded-xl text-center space-y-2">
-              <span className="text-3xl font-black text-cyan-400">100%</span>
-              <h4 className="text-xs font-bold text-white uppercase tracking-wider">Tamper Verification</h4>
-              <p className="text-xs text-slate-400">Authentication checks identified all deliberately modified packets within the defined synthetic test set.</p>
+              <span className="text-3xl font-black text-cyan-400">Integrity</span>
+              <h4 className="text-xs font-bold text-white uppercase tracking-wider">Reconstruction objective</h4>
+              <p className="text-xs text-slate-400">Independently compare supported input and reconstructed records.</p>
             </div>
           </div>
         </section>
@@ -253,19 +254,19 @@ export default function Home() {
             <div className="bg-slate-900/40 border border-slate-800 p-6 rounded-xl space-y-2">
               <span className="text-xs font-bold text-cyan-400">STEP 01</span>
               <h4 className="text-base font-bold text-white">Discovery & Staging</h4>
-              <p className="text-xs text-slate-400">Define target workload, baseline network metrics, and deploy sidecar in the testbed environment.</p>
+              <p className="text-xs text-slate-400">Define target workload, baseline metrics and authorization prerequisites.</p>
             </div>
 
             <div className="bg-slate-900/40 border border-slate-800 p-6 rounded-xl space-y-2">
               <span className="text-xs font-bold text-cyan-400">STEP 02</span>
               <h4 className="text-base font-bold text-white">Impairment Testing</h4>
-              <p className="text-xs text-slate-400">Conduct controlled impairment testing under simulated latency, jitter, and packet loss.</p>
+              <p className="text-xs text-slate-400">Subject to authorization, conduct agreed isolated workload and resilience tests.</p>
             </div>
 
             <div className="bg-slate-900/40 border border-slate-800 p-6 rounded-xl space-y-2">
               <span className="text-xs font-bold text-cyan-400">STEP 03</span>
               <h4 className="text-base font-bold text-white">Reporting & Review</h4>
-              <p className="text-xs text-slate-400">Deliver joint evaluation report, A/B payload metrics, and production recommendations.</p>
+              <p className="text-xs text-slate-400">Review paired results and determine whether a separate pilot is appropriate.</p>
             </div>
           </div>
         </section>
@@ -275,7 +276,7 @@ export default function Home() {
           <div>
             <h2 className="text-xs font-bold text-cyan-400 uppercase tracking-widest">Initiate Joint Evaluation</h2>
             <h3 className="text-2xl font-bold text-white mt-1">Schedule a Technical Review</h3>
-            <p className="text-sm text-slate-400 mt-1">Schedule a 30-minute technical review, live prototype demonstration, or request our technical diligence package under mutual NDA.</p>
+            <p className="text-sm text-slate-400 mt-1">{marketing.evaluation}</p>
           </div>
 
           <div className="grid md:grid-cols-2 gap-6">
@@ -284,14 +285,14 @@ export default function Home() {
               <div className="space-y-2 text-xs text-slate-300">
                 <p><span className="text-slate-500">Email:</span> <a href="mailto:nathan@topcovergroup.com" className="text-cyan-400 hover:underline">nathan@topcovergroup.com</a></p>
                 <p><span className="text-slate-500">Website:</span> <a href="https://www.aetheris-edge.com" className="text-cyan-400 hover:underline">www.aetheris-edge.com</a></p>
-                <p><span className="text-slate-500">Organization:</span> Top Cover Group LLC</p>
+                <p><span className="text-slate-500">Presented by:</span> Top Cover Group LLC</p>
               </div>
             </div>
 
             <div className="bg-cyan-950/20 border border-cyan-800/50 p-6 rounded-xl space-y-4 flex flex-col justify-between">
               <div>
                 <h4 className="text-base font-bold text-white">Technical Diligence Package</h4>
-                <p className="text-xs text-slate-400 mt-1">Detailed architecture specifications, implementation details, reproducible test methodologies, and test artifacts available under mutual NDA.</p>
+                <p className="text-xs text-slate-400 mt-1">Request approved technical materials, subject to NDA and distribution authorization.</p>
               </div>
               <a
                 href="mailto:nathan@topcovergroup.com?subject=Aetheris%20Edge%20Technical%20Diligence%20Request"
@@ -309,14 +310,14 @@ export default function Home() {
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6 text-xs text-slate-400">
           <div>
             <p className="font-bold text-slate-200">Top Cover Group LLC</p>
-            <p className="text-slate-500">Aetheris Edge Platform — Patent Pending</p>
+            <p className="text-slate-500">Aetheris Edge Platform</p>
           </div>
           <div className="flex items-center space-x-6">
             <a href="mailto:nathan@topcovergroup.com" className="hover:text-cyan-400 transition-colors">
               nathan@topcovergroup.com
             </a>
             <span>•</span>
-            <span>Detailed Diligence Packages Available Under NDA</span>
+            <span>Technical materials subject to authorization</span>
           </div>
         </div>
       </footer>
