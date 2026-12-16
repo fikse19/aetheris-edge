@@ -1,0 +1,15 @@
+import { readFileSync } from 'node:fs';
+import assert from 'node:assert/strict';
+const page = readFileSync('src/app/page.tsx','utf8');
+const copy = readFileSync('src/app/marketing.ts','utf8');
+const layout = readFileSync('src/app/layout.tsx','utf8');
+const all = [page,copy,layout].join('\n');
+for (const claim of [/54\.5%/, /56\.9%/, /45\.13%/, /44\.75%/, /51,400/, /7,265/, /patent pending/i, /FIPS certified/i, /NIST compliant/i, /production ready/i]) assert(!claim.test(all), 'Restricted claim: '+claim);
+for (const phrase of ['commercial availability subject to approval','under development','release authorization','Customer results require controlled validation']) assert(copy.includes(phrase), 'Missing readiness disclosure: '+phrase);
+assert(page.includes('Illustrative assumptions only'));
+assert(page.includes('Excludes licensing'));
+const ids = new Set([...page.matchAll(/<section id="([^"]+)"/g)].map(m=>m[1]));
+for (const m of page.matchAll(/\{ id: "([^"]+)", label:/g)) assert(ids.has(m[1]), 'Missing navigation target: '+m[1]);
+assert(page.includes('volume * eligible / 100 * reduction / 100'));
+assert(page.includes('saved*rate*12'));
+console.log('Marketing source regression checks passed. Human claims and browser review remain required.');
