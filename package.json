@@ -4,9 +4,10 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "npm run check:marketing && next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "check:marketing": "node scripts/check-marketing.mjs"
   },
   "dependencies": {
     "next": "16.3.4",
