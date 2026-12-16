@@ -15,7 +15,7 @@ export default function Home() {
     setActiveTab(id);
     const element = document.getElementById(id);
     if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
+      element.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   };
 
@@ -43,15 +43,15 @@ export default function Home() {
             </div>
           </div>
 
-          <nav className="hidden md:flex space-x-1 lg:space-x-2 bg-slate-950/60 p-1 rounded-lg border border-slate-800 text-xs">
+          <nav className="hidden xl:flex space-x-1 lg:space-x-2 bg-slate-950/60 p-1 rounded-lg border border-slate-800 text-xs">
             {[
               { id: "overview", label: "Overview" },
-              { id: "landscape", label: "Value" },
+              { id: "products", label: "Products" },
               { id: "industries", label: "Industries" },
               { id: "roi", label: "ROI" },
               { id: "architecture", label: "Architecture" },
               { id: "cybersecurity", label: "Cybersecurity" },
-              { id: "benchmarks", label: "Benchmarks" },
+              { id: "benchmarks", label: "Measurement" },
               { id: "evaluation", label: "Evaluation" },
               { id: "contact", label: "Contact" },
             ].map((tab) => (
@@ -78,11 +78,11 @@ export default function Home() {
             </a>
           </div>
         </div>
-      </header>
+      <nav aria-label="Section navigation" className="xl:hidden flex gap-4 overflow-x-auto pt-3 text-xs text-slate-300">{[["overview","Overview"],["products","Products"],["industries","Industries"],["roi","Savings"],["architecture","Architecture"],["benchmarks","Measurement"],["evaluation","Evaluation"]].map(([id,label])=><a key={id} href={`#${id}`} className="whitespace-nowrap py-2">{label}</a>)}</nav></header>
 
       <main className="max-w-7xl mx-auto px-6 py-12 space-y-24">
         {/* SECTION 1: OVERVIEW & STATUS */}
-        <section id="overview" className="space-y-6 pt-4">
+        <section id="overview" className="scroll-mt-36 space-y-6 pt-4">
           <div className="inline-flex items-center space-x-2 bg-cyan-950/50 border border-cyan-800/50 rounded-full px-3 py-1 text-xs text-cyan-300">
             <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
             <span>{marketing.status}</span>
@@ -96,24 +96,15 @@ export default function Home() {
             {marketing.description}
           </p>
 
-          <div className="grid md:grid-cols-3 gap-6 pt-6">
-            <div className="bg-slate-900/50 border border-slate-800 p-6 rounded-xl">
-              <h3 className="text-sm font-semibold text-cyan-400 mb-2">Aetheris Edge Standard</h3>
-              <p className="text-xs text-slate-400">{marketing.standard}</p>
-            </div>
-            <div className="bg-slate-900/50 border border-slate-800 p-6 rounded-xl">
-              <h3 className="text-sm font-semibold text-cyan-400 mb-2">Protected Enterprise</h3>
-              <p className="text-xs text-slate-400">{marketing.enterprise}</p>
-            </div>
-            <div className="bg-slate-900/50 border border-slate-800 p-6 rounded-xl">
-              <h3 className="text-sm font-semibold text-cyan-400 mb-2">Technical Discovery</h3>
-              <p className="text-xs text-slate-400">{marketing.evaluation}</p>
-            </div>
-          </div>
+          <div className="flex flex-wrap gap-4 pt-4"><a href="#evaluation" className="rounded-lg bg-cyan-400 text-slate-950 font-bold px-6 py-3">Explore technical discovery</a><a href="#roi" className="rounded-lg border border-slate-700 px-6 py-3 text-cyan-300">Model potential savings</a></div>
+        </section>
+        <section id="products" className="scroll-mt-36 space-y-6 border-t border-slate-800 pt-12">
+          <h2 className="text-xs font-bold text-cyan-400 uppercase tracking-widest">Product portfolio</h2><h3 className="text-3xl font-bold text-white">One platform. Two product paths.</h3>
+          <div className="grid md:grid-cols-2 gap-6">{[{name:"Aetheris Edge Standard",status:"Commercial release review",desc:marketing.standard,items:["Eligible structured data optimization","Supported record reconstruction","Controlled workload evaluation"]},{name:"Protected Enterprise",status:"Under development",desc:marketing.enterprise,items:["Protected session roadmap","Enterprise trust control roadmap","Security qualification required"]}].map(p=><article key={p.name} className="rounded-2xl border border-slate-700 bg-gradient-to-br from-slate-900 to-slate-950 p-8"><p className="text-xs uppercase tracking-widest text-cyan-300">{p.status}</p><h4 className="text-2xl font-bold mt-4">{p.name}</h4><p className="text-slate-400 mt-3">{p.desc}</p><ul className="space-y-3 mt-6">{p.items.map(item=><li key={item} className="text-sm text-slate-300 border-t border-slate-800 pt-3">{item}</li>)}</ul></article>)}</div>
         </section>
 
         {/* SECTION 2: MARKET LANDSCAPE */}
-        <section id="landscape" className="space-y-8 border-t border-slate-800/80 pt-12">
+        <section id="landscape" className="scroll-mt-36 space-y-8 border-t border-slate-800/80 pt-12">
           <div><h2 className="text-xs font-bold text-cyan-400 uppercase tracking-widest">Business value</h2><h3 className="text-3xl font-bold text-white mt-2">Make every transmitted byte count.</h3><p className="text-slate-400 mt-3 max-w-3xl">Distributed systems generate structured operational data continuously. Reducing eligible transmissions may help manage capacity and variable transport costs while retaining the information applications need.</p></div>
           <div className="grid md:grid-cols-3 gap-6">{[
             ["Network efficiency","Evaluate whether eligible data can consume less transport capacity."],
@@ -121,11 +112,11 @@ export default function Home() {
             ["Infrastructure fit","Explore software placement at existing edge and gateway boundaries."]
           ].map(([title,desc])=><div key={title} className="bg-slate-900/50 border border-slate-800 p-6 rounded-xl"><h4 className="font-bold text-cyan-300">{title}</h4><p className="text-sm text-slate-400 mt-3">{desc}</p></div>)}</div>
         </section>
-        <section id="industries" className="space-y-8 border-t border-slate-800/80 pt-12">
+        <section id="industries" className="scroll-mt-36 space-y-8 border-t border-slate-800/80 pt-12">
           <div><h2 className="text-xs font-bold text-cyan-400 uppercase tracking-widest">Industry applications</h2><h3 className="text-3xl font-bold text-white mt-2">Built around distributed data challenges</h3><p className="text-sm text-slate-400 mt-2">Potential evaluation use cases, not deployed customer references.</p></div>
           <div className="grid md:grid-cols-2 gap-6">{industries.map((item,i)=><div key={item.title} className="bg-slate-900/50 border border-slate-800 rounded-xl p-7"><span className="text-xs text-cyan-400 font-bold">0{i+1}</span><h4 className="text-xl font-bold text-white mt-3">{item.title}</h4><p className="text-sm text-slate-400 mt-3">{item.description}</p></div>)}</div>
         </section>
-        <section id="roi" className="space-y-6 border-t border-slate-800/80 pt-12">
+        <section id="roi" className="scroll-mt-36 space-y-6 border-t border-slate-800/80 pt-12">
           <h2 className="text-xs font-bold text-cyan-400 uppercase tracking-widest">Interactive scenario model</h2><h3 className="text-3xl font-bold text-white">Explore potential transport savings</h3>
           <p className="text-sm text-slate-400">Illustrative assumptions only, not measured Aetheris Edge performance or a savings guarantee.</p>
           <div className="grid md:grid-cols-2 gap-6 bg-slate-900/50 border border-slate-800 rounded-xl p-6">
@@ -140,12 +131,14 @@ export default function Home() {
         </section>
 
         {/* SECTION 3: ARCHITECTURE */}
-        <section id="architecture" className="space-y-8 border-t border-slate-800/80 pt-12">
+        <section id="architecture" className="scroll-mt-36 space-y-8 border-t border-slate-800/80 pt-12">
           <div>
             <h2 className="text-xs font-bold text-cyan-400 uppercase tracking-widest">Architecture</h2>
             <h3 className="text-2xl font-bold text-white mt-1">Conceptual Edge Data Pipeline</h3>
           </div>
 
+          <div className="rounded-2xl border border-cyan-900/60 bg-slate-900/60 p-6 md:p-8"><p className="text-xs uppercase tracking-widest text-cyan-300 mb-6">Conceptual deployment boundary</p><div className="grid grid-cols-1 lg:grid-cols-5 gap-3 items-stretch">{["Existing data sources","Aetheris Edge optimization","Existing network / backhaul","Aetheris Edge reconstruction","Existing applications"].map((v,i)=><div key={v} className={`rounded-xl border p-5 text-center flex flex-col justify-center ${i===1||i===3?"border-cyan-500/60 bg-cyan-950/40":"border-slate-700 bg-slate-950"}`}><span className="text-xs text-cyan-400 mb-2">0{i+1}</span><span className="font-semibold text-sm">{v}</span></div>)}</div><p className="text-xs text-slate-400 mt-5">Data flows from source to destination. Placement, supported records and transport boundaries require customer-specific review.</p></div>
+          <div className="rounded-xl border border-slate-800 p-6"><h4 className="text-lg font-bold">Beyond a generic byte compressor</h4><p className="text-sm text-slate-400 mt-3">The design focuses on eligible structured records and their reconstruction at the receiving boundary. A controlled evaluation compares this approach with the customer's existing baseline, including framing, overhead and recovery. No universal advantage over conventional compression is assumed.</p></div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {[
               { num: "01", title: "Ingress & Classification", desc: "Identifies supported structured records." },
@@ -163,7 +156,7 @@ export default function Home() {
         </section>
 
         {/* SECTION 4: CYBERSECURITY */}
-        <section id="cybersecurity" className="space-y-8 border-t border-slate-800/80 pt-12">
+        <section id="cybersecurity" className="scroll-mt-36 space-y-8 border-t border-slate-800/80 pt-12">
           <div>
             <h2 className="text-xs font-bold text-cyan-400 uppercase tracking-widest">Cybersecurity</h2>
             <h3 className="text-2xl font-bold text-white mt-1">Protected Enterprise Qualification Roadmap</h3>
@@ -205,9 +198,9 @@ export default function Home() {
         </section>
 
         {/* SECTION 5: BENCHMARKS */}
-        <section id="benchmarks" className="space-y-8 border-t border-slate-800/80 pt-12">
+        <section id="benchmarks" className="scroll-mt-36 space-y-8 border-t border-slate-800/80 pt-12">
           <div>
-            <h2 className="text-xs font-bold text-cyan-400 uppercase tracking-widest">Benchmark Harness</h2>
+            <h2 className="text-xs font-bold text-cyan-400 uppercase tracking-widest">Measurement & observability</h2>
             <h3 className="text-2xl font-bold text-white mt-1">Evaluation Measurement Framework</h3>
             <p className="text-xs text-slate-500 mt-2 italic bg-slate-900/60 p-3 rounded border border-slate-800">
               {marketing.performance}
@@ -236,7 +229,7 @@ export default function Home() {
         </section>
 
         {/* SECTION 6: EVALUATION */}
-        <section id="evaluation" className="space-y-8 border-t border-slate-800/80 pt-12">
+        <section id="evaluation" className="scroll-mt-36 space-y-8 border-t border-slate-800/80 pt-12">
           <div>
             <h2 className="text-xs font-bold text-cyan-400 uppercase tracking-widest">Technical Evaluation</h2>
             <h3 className="text-2xl font-bold text-white mt-1">Founding Customer Program</h3><p className="text-sm text-slate-400 mt-3">{engagement}</p>
@@ -245,13 +238,13 @@ export default function Home() {
           <div className="grid md:grid-cols-3 gap-6">
             <div className="bg-slate-900/40 border border-slate-800 p-6 rounded-xl space-y-2">
               <span className="text-xs font-bold text-cyan-400">STEP 01</span>
-              <h4 className="text-base font-bold text-white">Discovery & Staging</h4>
+              <h4 className="text-base font-bold text-white">Technical discovery</h4>
               <p className="text-xs text-slate-400">Define target workload, baseline metrics and authorization prerequisites.</p>
             </div>
 
             <div className="bg-slate-900/40 border border-slate-800 p-6 rounded-xl space-y-2">
               <span className="text-xs font-bold text-cyan-400">STEP 02</span>
-              <h4 className="text-base font-bold text-white">Impairment Testing</h4>
+              <h4 className="text-base font-bold text-white">Authorized evaluation</h4>
               <p className="text-xs text-slate-400">Subject to authorization, conduct agreed isolated workload and resilience tests.</p>
             </div>
 
@@ -261,12 +254,12 @@ export default function Home() {
               <p className="text-xs text-slate-400">Review paired results and determine whether a separate pilot is appropriate.</p>
             </div>
           </div>
-        </section>
+        <div className="rounded-xl border border-cyan-800/50 bg-cyan-950/20 p-6"><h4 className="font-bold text-white">Tell us about your workload</h4><p className="text-sm text-slate-400 mt-2">Share your industry, data type, approximate traffic volume and evaluation goals. Please do not send confidential data or credentials.</p><a className="inline-block mt-5 rounded-lg bg-cyan-400 px-5 py-3 text-sm font-bold text-slate-950" href="mailto:nathan@topcovergroup.com?subject=Aetheris%20Edge%20Founding%20Customer%20Inquiry&amp;body=Industry%3A%0AWorkload%20type%3A%0AApproximate%20traffic%3A%0AEvaluation%20goals%3A">Request technical discovery</a></div></section>
 
         {/* DEDICATED CONTACT SECTION */}
-        <section id="contact" className="border-t border-slate-800/80 pt-12 space-y-8">
+        <section id="contact" className="scroll-mt-36 border-t border-slate-800/80 pt-12 space-y-8">
           <div>
-            <h2 className="text-xs font-bold text-cyan-400 uppercase tracking-widest">Initiate Joint Evaluation</h2>
+            <h2 className="text-xs font-bold text-cyan-400 uppercase tracking-widest">Start a conversation</h2>
             <h3 className="text-2xl font-bold text-white mt-1">Schedule a Technical Review</h3>
             <p className="text-sm text-slate-400 mt-1">{marketing.evaluation}</p>
           </div>
