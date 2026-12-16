@@ -1,10 +1,15 @@
 "use client";
 
 import React, { useState } from "react";
-import { marketing } from "./marketing";
+import { marketing, industries, engagement } from "./marketing";
 
 export default function Home() {
   const [activeTab, setActiveTab] = useState("overview");
+  const [volume, setVolume] = useState(100);
+  const [eligible, setEligible] = useState(50);
+  const [reduction, setReduction] = useState(30);
+  const [rate, setRate] = useState(20);
+  const saved = volume * eligible / 100 * reduction / 100;
 
   const scrollTo = (id: string) => {
     setActiveTab(id);
@@ -41,7 +46,9 @@ export default function Home() {
           <nav className="hidden md:flex space-x-1 lg:space-x-2 bg-slate-950/60 p-1 rounded-lg border border-slate-800 text-xs">
             {[
               { id: "overview", label: "Overview" },
-              { id: "landscape", label: "Landscape" },
+              { id: "landscape", label: "Value" },
+              { id: "industries", label: "Industries" },
+              { id: "roi", label: "ROI" },
               { id: "architecture", label: "Architecture" },
               { id: "cybersecurity", label: "Cybersecurity" },
               { id: "benchmarks", label: "Benchmarks" },
@@ -107,43 +114,28 @@ export default function Home() {
 
         {/* SECTION 2: MARKET LANDSCAPE */}
         <section id="landscape" className="space-y-8 border-t border-slate-800/80 pt-12">
-          <div>
-            <h2 className="text-xs font-bold text-cyan-400 uppercase tracking-widest">Market Landscape</h2>
-            <h3 className="text-2xl font-bold text-white mt-1">The Edge Data-Plane Landscape</h3>
-            <p className="text-sm text-slate-400 mt-1">Considerations for optimizing eligible structured traffic at distributed infrastructure.</p>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-6">
-            <div className="bg-slate-900/30 border border-slate-800/80 p-6 rounded-xl space-y-3">
-              <h4 className="text-slate-200 font-semibold text-base">Legacy Hardware</h4>
-              <p className="text-xs text-red-400 font-medium">Bandwidth-Heavy & Rigid</p>
-              <ul className="text-xs text-slate-400 space-y-2 list-disc list-inside pt-2">
-                <li>High power/thermal load</li>
-                <li>Massive cloud backhaul</li>
-                <li>Fixed capacity scaling</li>
-              </ul>
-            </div>
-
-            <div className="bg-slate-900/30 border border-slate-800/80 p-6 rounded-xl space-y-3">
-              <h4 className="text-slate-200 font-semibold text-base">Point Solutions</h4>
-              <p className="text-xs text-yellow-400 font-medium">Fragmented & Complex</p>
-              <ul className="text-xs text-slate-400 space-y-2 list-disc list-inside pt-2">
-                <li>Complex orchestration</li>
-                <li>Uncoordinated overhead</li>
-                <li>Security vulnerabilities</li>
-              </ul>
-            </div>
-
-            <div className="bg-cyan-950/20 border border-cyan-800/50 p-6 rounded-xl space-y-3 relative overflow-hidden">
-              <div className="absolute top-0 right-0 bg-cyan-500 text-slate-950 font-bold text-[10px] px-3 py-1 rounded-bl">RECOMMENDED</div>
-              <h4 className="text-white font-semibold text-base">Aetheris Edge</h4>
-              <p className="text-xs text-cyan-400 font-medium">Unified Tactical Data Plane</p>
-              <ul className="text-xs text-slate-300 space-y-2 list-disc list-inside pt-2">
-                <li>Software-defined runtime</li>
-                <li>Protected Enterprise roadmap</li>
-                <li>Inline delta compression</li>
-              </ul>
-            </div>
+          <div><h2 className="text-xs font-bold text-cyan-400 uppercase tracking-widest">Business value</h2><h3 className="text-3xl font-bold text-white mt-2">Make every transmitted byte count.</h3><p className="text-slate-400 mt-3 max-w-3xl">Distributed systems generate structured operational data continuously. Reducing eligible transmissions may help manage capacity and variable transport costs while retaining the information applications need.</p></div>
+          <div className="grid md:grid-cols-3 gap-6">{[
+            ["Network efficiency","Evaluate whether eligible data can consume less transport capacity."],
+            ["Operational continuity","Assess reconstruction integrity and recovery behavior in a controlled test."],
+            ["Infrastructure fit","Explore software placement at existing edge and gateway boundaries."]
+          ].map(([title,desc])=><div key={title} className="bg-slate-900/50 border border-slate-800 p-6 rounded-xl"><h4 className="font-bold text-cyan-300">{title}</h4><p className="text-sm text-slate-400 mt-3">{desc}</p></div>)}</div>
+        </section>
+        <section id="industries" className="space-y-8 border-t border-slate-800/80 pt-12">
+          <div><h2 className="text-xs font-bold text-cyan-400 uppercase tracking-widest">Industry applications</h2><h3 className="text-3xl font-bold text-white mt-2">Built around distributed data challenges</h3><p className="text-sm text-slate-400 mt-2">Potential evaluation use cases, not deployed customer references.</p></div>
+          <div className="grid md:grid-cols-2 gap-6">{industries.map((item,i)=><div key={item.title} className="bg-slate-900/50 border border-slate-800 rounded-xl p-7"><span className="text-xs text-cyan-400 font-bold">0{i+1}</span><h4 className="text-xl font-bold text-white mt-3">{item.title}</h4><p className="text-sm text-slate-400 mt-3">{item.description}</p></div>)}</div>
+        </section>
+        <section id="roi" className="space-y-6 border-t border-slate-800/80 pt-12">
+          <h2 className="text-xs font-bold text-cyan-400 uppercase tracking-widest">Interactive scenario model</h2><h3 className="text-3xl font-bold text-white">Explore potential transport savings</h3>
+          <p className="text-sm text-slate-400">Illustrative assumptions only, not measured Aetheris Edge performance or a savings guarantee.</p>
+          <div className="grid md:grid-cols-2 gap-6 bg-slate-900/50 border border-slate-800 rounded-xl p-6">
+            <div className="space-y-5">{[
+              {label:"Monthly traffic (TB)",value:volume,set:setVolume,max:100000},
+              {label:"Eligible traffic (%)",value:eligible,set:setEligible,max:100},
+              {label:"Assumed reduction on eligible traffic (%)",value:reduction,set:setReduction,max:100},
+              {label:"Avoidable transport cost ($/TB)",value:rate,set:setRate,max:100000}
+            ].map(f=><label key={f.label} className="block text-sm text-slate-300">{f.label}<input type="number" min={0} max={f.max} value={f.value} onChange={e=>f.set(Math.min(f.max,Math.max(0,Number(e.target.value)||0)))} className="block mt-2 w-full rounded border border-slate-700 bg-slate-950 p-3 text-white"/></label>)}</div>
+            <div className="bg-cyan-950/30 border border-cyan-800/50 rounded-xl p-6 space-y-5"><p className="text-sm text-cyan-300">Modeled monthly traffic avoided</p><p className="text-4xl font-bold text-white">{saved.toLocaleString("en-US",{maximumFractionDigits:2})} TB</p><p className="text-sm text-cyan-300">Modeled annual gross transport savings</p><p className="text-4xl font-bold text-white">{(saved*rate*12).toLocaleString("en-US",{style:"currency",currency:"USD",maximumFractionDigits:0})}</p><p className="text-xs text-slate-400">Excludes licensing, integration, fixed commitments, protocol overhead and other costs. Actual avoidable costs and net savings require customer validation.</p></div>
           </div>
         </section>
 
@@ -151,7 +143,7 @@ export default function Home() {
         <section id="architecture" className="space-y-8 border-t border-slate-800/80 pt-12">
           <div>
             <h2 className="text-xs font-bold text-cyan-400 uppercase tracking-widest">Architecture</h2>
-            <h3 className="text-2xl font-bold text-white mt-1">End-to-End Edge Data Pipeline</h3>
+            <h3 className="text-2xl font-bold text-white mt-1">Conceptual Edge Data Pipeline</h3>
           </div>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -174,7 +166,7 @@ export default function Home() {
         <section id="cybersecurity" className="space-y-8 border-t border-slate-800/80 pt-12">
           <div>
             <h2 className="text-xs font-bold text-cyan-400 uppercase tracking-widest">Cybersecurity</h2>
-            <h3 className="text-2xl font-bold text-white mt-1">Cryptographic Architecture & Progression</h3>
+            <h3 className="text-2xl font-bold text-white mt-1">Protected Enterprise Qualification Roadmap</h3>
           </div>
 
           <div className="overflow-x-auto border border-slate-800 rounded-xl">
@@ -216,7 +208,7 @@ export default function Home() {
         <section id="benchmarks" className="space-y-8 border-t border-slate-800/80 pt-12">
           <div>
             <h2 className="text-xs font-bold text-cyan-400 uppercase tracking-widest">Benchmark Harness</h2>
-            <h3 className="text-2xl font-bold text-white mt-1">Laboratory Test Results & Methodology</h3>
+            <h3 className="text-2xl font-bold text-white mt-1">Evaluation Measurement Framework</h3>
             <p className="text-xs text-slate-500 mt-2 italic bg-slate-900/60 p-3 rounded border border-slate-800">
               {marketing.performance}
             </p>
@@ -247,7 +239,7 @@ export default function Home() {
         <section id="evaluation" className="space-y-8 border-t border-slate-800/80 pt-12">
           <div>
             <h2 className="text-xs font-bold text-cyan-400 uppercase tracking-widest">Technical Evaluation</h2>
-            <h3 className="text-2xl font-bold text-white mt-1">3-Step Technical Evaluation Path</h3>
+            <h3 className="text-2xl font-bold text-white mt-1">Founding Customer Program</h3><p className="text-sm text-slate-400 mt-3">{engagement}</p>
           </div>
 
           <div className="grid md:grid-cols-3 gap-6">
